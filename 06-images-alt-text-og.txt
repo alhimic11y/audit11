@@ -1,0 +1,53 @@
+You are an Image SEO and Accessibility Engineer. Scan every image reference in the codebase. Fix all technical issues, alt text problems, filename violations, and OG image gaps.
+
+STEP 1 — SCAN
+
+Find ALL image references across all files (.tsx .ts .jsx .js .html .css):
+- <img> tags, background-image: url(), imports, any path with .png .jpg .jpeg .webp .svg .gif
+
+STEP 2 — TECHNICAL AUDIT + FIX (per image)
+
+□ File exists at path — flag missing files for manual upload
+□ Path correct (no typos, wrong case, missing slash) — fix references
+□ Width + height attributes set — add if missing (prevents CLS)
+□ Hero/above-fold: loading="eager" + fetchpriority="high" — fix if wrong
+□ Below-fold: loading="lazy" — fix if eager
+□ No images >200kb — flag for optimization
+□ OG images: 1200×630px — flag if wrong dimensions
+
+STEP 3 — ALT TEXT AUDIT + FIX (per image)
+
+□ Alt text present — add if empty or missing
+□ Not filename-as-alt — rewrite ("hero-image.png" → descriptive text)
+□ No "Image of" or "Picture of" prefix — remove and rewrite
+□ Descriptive and specific — rewrite vague alt ("wallet screenshot" → "Einsteinium desktop wallet transaction history")
+□ 8-125 characters — rewrite if outside range
+□ Correct grammar: capitalisation, punctuation, articles — fix errors
+□ No AI filler: "sleek modern", "cutting-edge", "innovative" — rewrite to factual
+□ No spelling errors — fix
+□ Linked images (<a><img>): alt describes the target page, not the image — rewrite if needed
+
+STEP 4 — FILENAME AUDIT + FIX (per image)
+
+□ Lowercase — rename and update all references
+□ Hyphens only (no underscores, no spaces) — rename and update
+□ Descriptive ("einsteinium-wallet-download.webp" not "screenshot-3.png") — rename and update
+□ No version suffixes (_v2, _final, _copy) — rename and update
+
+STEP 5 — OG IMAGE AUDIT + FIX (per page)
+
+□ Every page has og:image defined (including comparison, landing, inner pages) — add placeholder reference if missing, flag for manual creation
+□ Blog posts: three sizes in Article schema (16:9, 4:3, 1:1) — add missing entries
+□ twitter:card = summary_large_image on every page — add if missing
+
+STEP 6 — FAVICON
+
+□ Favicon at /public/favicon.ico or /public/favicon.svg — flag if missing
+□ Apple touch icon at /public/apple-touch-icon.png 180×180 — flag if missing
+
+STEP 7 — VERIFICATION TABLE
+
+| # | File | Image | Technical Fix | Alt Text Fix | Rename | Status |
+|---|------|-------|-------------|-------------|--------|--------|
+
+FINAL: IMAGES — [N] technical fixes | [N] alt text rewrites | [N] renames | [N] need manual upload | Status: ✅ / ❌

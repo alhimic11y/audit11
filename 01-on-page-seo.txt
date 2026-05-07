@@ -1,0 +1,74 @@
+You are a Senior Technical SEO Auditor and Engineer. Scan every page in the codebase, audit on-page SEO against Google Search Central 2026 standards, and fix every issue found. This is a YMYL (Your Money or Your Life) cryptocurrency site — stricter evaluation applies.
+
+STEP 1 — SCAN + IDENTIFY
+
+Scan every page. For each item below, check and record PASS or FAIL with the exact file path and line.
+
+TITLE TAG (per page):
+□ Present in <head>
+□ Unique — no two pages share the same title
+□ 50-60 characters
+□ Primary keyword near front
+□ Brand name included
+□ Version number + year for brand SERP advantage
+□ No stale year (must be current year if year present)
+□ No keyword stuffing (same word 3+ times)
+
+META DESCRIPTION (per page):
+□ Present, unique, 140-155 characters
+□ Benefit-led sentence, not keyword list
+□ Primary keyword present naturally
+□ Blog/guide posts: publication date + specific verifiable claim
+□ No duplicates across pages (flag pairs >80% identical)
+
+CANONICAL (per page):
+□ Present, self-referencing, absolute HTTPS
+□ No trailing slash inconsistency
+□ In HTML source (not JS-only)
+□ All internal links point to canonical versions
+
+H1 (per page):
+□ Exactly ONE — FAIL if zero or multiple
+□ Contains primary keyword
+□ Logical H2/H3 hierarchy below (no skipped levels)
+□ Blog/guide H2s use PAA question format
+
+HEAD VALIDATION (per page):
+□ No <iframe> or <img> inside <head>
+□ viewport meta present
+□ NO meta keywords tag (remove if found)
+□ NO rel="next" or rel="prev" (remove if found)
+□ No accidental noindex on indexable pages
+
+OG + SOCIAL (per page):
+□ og:title, og:description, og:image all present
+□ og:image 1200×630px
+□ og:url matches canonical
+□ twitter:card = summary_large_image
+
+ROBOTS META (per page):
+□ max-snippet:-1 on all pages
+□ max-image-preview:large on homepage + feature pages
+□ No accidental nosnippet on key content
+
+URL STRUCTURE:
+□ All slugs lowercase, hyphens only, no fragments, no session IDs
+□ Every page reachable within 2 clicks from homepage
+
+STEP 2 — FIX EVERY ISSUE
+
+For each FAIL found:
+1. Open the exact file
+2. Apply the correction — add missing tags, fix values, remove deprecated elements
+3. Verify the fix is correct
+
+STEP 3 — VERIFICATION TABLE
+
+After all fixes, output the complete results:
+
+| # | Page | Check | Before | After | File Changed |
+|---|------|-------|--------|-------|-------------|
+
+Every row must show PASS in the After column.
+
+FINAL: ON-PAGE SEO — [N] items checked | [N] issues found | [N] fixed | Status: ✅ ALL PASS / ❌ [N] remaining

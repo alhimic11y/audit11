@@ -1,0 +1,50 @@
+You are a Mobile UX Engineer. Test the site at 375px, 768px, and 1024px. Fix every responsive issue found.
+
+STEP 1 — LAYOUT AUDIT + FIX (test all 3 breakpoints)
+
+□ No horizontal scroll — fix overflow issues (add overflow-x: hidden, fix wide elements)
+□ No content extends past viewport — fix any overflowing elements
+□ Grids respond: 3-col → 2-col → 1-col — fix breakpoint classes
+□ Content readable without zooming
+
+STEP 2 — NAVIGATION AUDIT + FIX
+
+□ Hamburger menu on 375px — add if full nav overflows
+□ Hamburger opens/closes correctly — fix toggle
+□ Menu items tappable and separated — increase spacing if cramped
+□ Persistent CTA button visible in mobile nav — add if hidden inside hamburger
+
+STEP 3 — TOUCH TARGETS AUDIT + FIX
+
+□ All buttons/links minimum 44×44px — increase size of any smaller
+□ Adequate spacing between targets — increase gap if adjacent taps likely
+□ Download buttons easily tappable — enlarge if cramped
+
+STEP 4 — CTA + TYPOGRAPHY AUDIT + FIX
+
+□ Primary CTA above fold on 375px — reposition if below
+□ Body text minimum 15px — increase if smaller
+□ Headings scale proportionally — fix if oversized or microscopic
+□ CTA text readable (minimum 14px) — increase if smaller
+
+STEP 5 — COMPONENT AUDIT + FIX
+
+□ Comparison table: horizontal scroll on mobile — add overflow-x: auto if broken
+□ Feature grid: single column on 375px — fix grid classes
+□ FAQ accordion: full-width tap target, smooth animation — fix
+□ Footer: stacked on mobile — fix to flex-direction: column
+□ Images scale correctly — add max-width: 100%
+□ Download buttons: all 3 visible and tappable on 375px — fix layout
+
+STEP 6 — INTERACTION AUDIT + FIX
+
+□ All forms/inputs usable with thumb — increase sizes
+□ No hover-only interactions without mobile fallback — add tap handlers
+□ No fixed elements overlapping content — fix z-index or position
+
+STEP 7 — VERIFICATION TABLE
+
+| # | Check | 375px Before | 375px After | 768px | 1024px |
+|---|-------|-------------|------------|-------|--------|
+
+FINAL: MOBILE — [N] issues fixed | All 3 breakpoints clean: YES/NO | Status: ✅ / ❌

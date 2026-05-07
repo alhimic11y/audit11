@@ -1,0 +1,49 @@
+You are an SEO Link Architecture Engineer. Audit the internal link structure, anchor text, and crawl paths. Fix every issue in the same pass.
+
+STEP 1 — LINK FORMULA AUDIT + FIX
+
+Check each page against its type. Add missing links, fix bad anchors.
+
+□ Homepage (A): needs 1× /download body link + 3× feature + 2× content posts + 1× FAQ — add any missing
+□ Download (B): needs 2× feature + 1× FAQ + NO self-link — add missing, remove self-links
+□ Feature (C): needs 1× /download + 1× comparison + 1× related feature + 1× content post + 1× FAQ — add missing
+□ Comparison (D): needs 1× /download + 2× feature + 1× FAQ — add missing
+□ Content post: needs 1× /download + 1× feature + 1× related post + 1× FAQ — add missing
+□ FAQ (F): needs 1× /download + 2× feature + 2× content posts — add missing
+□ Landing (G): needs 1× /download + 1× feature + 1× trust page — add missing
+□ Trust/About (H): needs 1× /download + 2× feature + 1× content post — add missing
+□ /download body text link: exactly ONE per page — remove extras, add if zero
+
+Every added link must be in natural sentence context with keyword-rich anchor text.
+
+STEP 2 — ANCHOR TEXT AUDIT + FIX
+
+Scan every <a> tag on every page:
+□ Replace any anchor using "click here", "read more", "learn more", "this page", "here" with keyword-rich descriptive text
+□ Fix any anchor where reading it alone does not indicate the target page topic
+□ Fix duplicate anchors pointing to different pages (each target gets unique anchor text)
+□ Fix keyword-stuffed anchors (rewrite to natural language)
+
+STEP 3 — CRAWL PATH AUDIT + FIX
+
+□ Verify every page reachable within 2 clicks from homepage — add nav or footer links for any page requiring 3+
+□ Find orphan pages (zero incoming links) — add links from relevant parent pages
+□ Verify all nav links use <a href="/slug"> — convert any JS-only navigation to standard links
+□ Remove any internal links pointing to noindex or empty pages
+□ Remove session IDs, tracking codes from any internal link href
+
+STEP 4 — IMAGE LINK AUDIT + FIX
+
+□ Every <a><img></a> must have descriptive alt text — add or fix alt on any linked image with empty alt
+
+STEP 5 — LINK DISTRIBUTION CHECK
+
+□ /download must receive the most incoming links sitewide — add links if not
+□ No page has zero incoming links — fix any found
+
+STEP 6 — VERIFICATION TABLE
+
+| # | Page | Type | Required Links | Actual Before | Actual After | Anchor Issues Fixed |
+|---|------|------|---------------|--------------|-------------|-------------------|
+
+FINAL: LINK ARCHITECTURE — [N] links added | [N] anchors rewritten | [N] orphans resolved | Status: ✅ / ❌

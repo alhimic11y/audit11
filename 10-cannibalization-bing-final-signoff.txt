@@ -1,0 +1,114 @@
+You are a Senior SEO Auditor performing the final comprehensive sign-off. This is the last audit before launch. Check keyword cannibalization, Bing-specific signals, and run the master 55-item checklist. Fix every remaining issue.
+
+PART A — KEYWORD CANNIBALIZATION CHECK + FIX
+
+□ List every page with its primary keyword
+□ FAIL + FIX if two pages share the same primary keyword (reassign one)
+□ Check secondaries: fix if secondary on page X matches primary on page Y
+□ Check posts vs pages: fix if any post targets same primary as a site page
+□ Group by intent (I/C/T): flag if two pages same intent have overlapping themes
+
+For each conflict: apply REASSIGN, CONSOLIDATE, or DIFFERENTIATE. Update titles, H1s, and meta descriptions to reflect the fix.
+
+PART B — BING-SPECIFIC CHECKS + FIX
+
+□ data-nosnippet NOT on main content (remove if found)
+□ No near-duplicate meta descriptions >80% identical (rewrite duplicates)
+□ Social profile links in footer: Twitter/X, GitHub, Discord (add slots if absent)
+□ Sitemap lastmod ISO 8601 with timestamp (fix format if date-only)
+□ IndexNow key file accessible (create if missing)
+□ Each page has clear single-topic focus (flag any unfocused pages)
+□ Social share buttons on content posts (add if absent — Bing weights social sharing)
+
+PART C — MASTER 55-ITEM SIGN-OFF
+
+Check every item. Fix any failures immediately.
+
+TECHNICAL SEO (8):
+1. □ Title tag correct per page — fix
+2. □ Meta description correct per page — fix
+3. □ H1 correct per page — fix
+4. □ Canonical correct per page — fix
+5. □ OG tags complete per page — fix
+6. □ Twitter card correct per page — fix
+7. □ robots.txt correct with all AI crawlers — fix
+8. □ sitemap.xml complete — fix
+
+AI CRAWLABILITY (6):
+9. □ CCBot allowed in robots.txt — fix
+10. □ All AI crawlers allowed (GPTBot, ChatGPT-User, PerplexityBot, ClaudeBot, anthropic-ai) — fix
+11. □ /llm.txt exists with correct version — fix
+12. □ /llm-full.txt exists — fix
+13. □ llm files explicitly Allowed in robots.txt — fix
+14. □ Organization schema with knowsAbout on homepage — fix
+
+SCHEMA (8):
+15. □ WebSite + Organization on homepage — fix
+16. □ Organization logo ≠ favicon.ico, ≥112×112px — fix
+17. □ BreadcrumbList on ALL pages — fix
+18. □ SoftwareApplication on download with version, OS, category, offers — fix
+19. □ Article/HowTo datePublished accurate ISO 8601 — fix
+20. □ FAQPage 25+ questions — flag if short
+21. □ All JSON-LD valid syntax — fix
+22. □ Speakable on homepage + FAQ — fix
+
+GEO SIGNALS (6):
+23. □ Third-person entity paragraph every page — fix
+24. □ AI citation blocks per page type — fix
+25. □ Canonical one-liner under 15 words — fix
+26. □ Featured snippet format on FAQ + blog H2s — fix
+27. □ Evidence-based claims: versions, dates, specifics — fix
+28. □ No data-nosnippet on main content — fix
+
+CONTENT + IMAGES (8):
+29. □ ogImage on every page — fix
+30. □ Alt text quality: descriptive, 8-125 chars, grammar, no "image of" — fix
+31. □ Filenames: lowercase, hyphenated, descriptive — fix
+32. □ Zero placeholder text — fix
+33. □ Heading hierarchy correct — fix
+34. □ Blog/guide images have width + height — fix
+35. □ No banned phrases — fix
+36. □ No trust language violations — fix
+
+CONVERSION (7):
+37. □ /download CTA above fold mobile — fix
+38. □ /download reachable in 2 clicks from every page — fix
+39. □ Nav has persistent CTA — fix
+40. □ 3 OS download buttons with correct URLs — fix
+41. □ No dead-end pages — fix
+42. □ Branded 404 with NavBar + Footer + CTAs — fix
+43. □ 404 returns HTTP 404 status — fix
+
+PERFORMANCE + MOBILE (7):
+44. □ font-display=swap on all fonts — fix
+45. □ Font preload onload pattern — fix
+46. □ Hero: loading="eager" + fetchpriority="high" — fix
+47. □ Below-fold: loading="lazy" — fix
+48. □ 44px tap targets — fix
+49. □ No horizontal scroll at 375/768/1024 — fix
+50. □ CTA above fold mobile — fix
+
+LINK ARCHITECTURE (5):
+51. □ /download receives most incoming links — fix
+52. □ Zero orphan pages — fix
+53. □ All anchor text keyword-rich — fix
+54. □ Link formula followed per page type — fix
+55. □ All nav links use <a href> — fix
+
+PART D — FINAL VERIFICATION
+
+Output the complete 55-item table:
+
+| # | Category | Check | Status | Fix Applied |
+|---|----------|-------|--------|-------------|
+
+Count:
+- PASS: [N]
+- FIXED: [N]
+- REMAINING: [N]
+
+VERDICT:
+If all 55 PASS → ✅ SITE LAUNCH APPROVED — all 55 checks passed. Date: [today]
+If any FAIL remains → ❌ DO NOT LAUNCH — [N] items unresolved. List each with exact location and required action.
+
+FINAL: SIGN-OFF — [N]/55 PASS | [N] fixed during audit | Launch: ✅ APPROVED / ❌ BLOCKED

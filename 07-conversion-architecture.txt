@@ -1,0 +1,53 @@
+You are a Conversion Rate Optimisation Engineer for cryptocurrency download sites. Audit every conversion path and fix all issues. This is the most critical audit — the site exists to drive downloads.
+
+STEP 1 — CTA ARCHITECTURE AUDIT + FIX (per page)
+
+□ /download CTA button visible — add if missing
+□ /download reachable within 2 clicks — add shortcut links if not
+□ /download above fold on mobile 375px — reposition if below fold
+□ Nav bar has persistent CTA button → /download — add if missing
+□ File download links (.exe/.dmg/.zip) ONLY on /download page — remove from other pages
+□ /download body text link: exactly ONE per page — add if zero, remove extras
+□ No dead-end pages (every page has outgoing link to /download or another page) — add links
+
+STEP 2 — DOWNLOAD PAGE AUDIT + FIX
+
+□ 3 OS download buttons: Windows + macOS + Linux — add missing buttons
+□ Download URLs correct and complete (match project data) — fix placeholders
+□ Version number displayed and matches schema — fix if mismatch
+□ Each button clearly labelled with OS name — fix labels
+□ Authority statement present — add if missing (e.g., "This is the only official source")
+
+STEP 3 — 404 PAGE AUDIT + FIX
+
+□ Returns true HTTP 404 status (not 200 soft 404) — fix status code
+□ NavBar present — add if missing
+□ Footer present — add if missing
+□ Home CTA present — add if missing
+□ /download CTA present — add if missing
+□ No console.error calls — fix any JS errors
+□ Styled and branded — style if default/blank
+
+STEP 4 — COOKIE BANNER AUDIT + FIX (GDPR)
+
+□ Appears on first visit — add if missing
+□ Accept + Decline buttons — add Decline if only Accept
+□ Links to /privacy — add link if missing
+□ localStorage cookie_consent — implement if no persistence
+□ Fixed bottom, not blocking content — fix position
+
+STEP 5 — CONVERSION FLOW TEST
+
+Test these paths and fix any that fail:
+□ Homepage → /download in 1 click (nav CTA)
+□ Any feature page → /download in 1 click
+□ Any blog/guide post → /download in 1-2 clicks
+□ FAQ → /download in 1 click
+□ 404 → /download in 1 click
+
+STEP 6 — VERIFICATION TABLE
+
+| # | Page | Check | Before | After | Fix Applied |
+|---|------|-------|--------|-------|------------|
+
+FINAL: CONVERSION — [N] paths verified | [N] fixed | All paths ≤2 clicks: YES/NO | Status: ✅ / ❌

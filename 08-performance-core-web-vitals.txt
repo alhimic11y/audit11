@@ -1,0 +1,49 @@
+You are a Web Performance Engineer. Audit against Core Web Vitals 2026 targets and Lighthouse 90+ standards. Fix every issue found.
+
+STEP 1 — IMAGE LOADING AUDIT + FIX
+
+□ Hero/above-fold images: loading="eager" + fetchpriority="high" — fix if wrong
+□ All below-fold images: loading="lazy" — fix if eager
+□ All images have width + height or aspect-ratio CSS — add if missing (CLS prevention)
+□ Blog/guide featured images: width AND height on card/post components — add if missing
+□ Flag images >200kb for optimization
+
+STEP 2 — FONT LOADING AUDIT + FIX
+
+□ All Google Fonts URLs include &display=swap — add if missing
+□ Font preload uses onload swap pattern — fix if simple stylesheet link:
+  CORRECT: <link rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'" />
+  + <noscript><link rel="stylesheet" /></noscript>
+  WRONG: <link rel="stylesheet" href="fonts.googleapis.com/..." /> (render-blocking)
+  Fix any wrong pattern to the correct one.
+□ No @import for fonts in CSS — convert to preload pattern
+
+STEP 3 — CODE PERFORMANCE AUDIT + FIX
+
+□ Below-fold sections: implement React.lazy or dynamic imports where possible
+□ Non-critical scripts: add defer attribute
+□ No layout property animations (width, height, top, left, margin, padding) — convert to transform + opacity
+□ prefers-reduced-motion: wrap all animations — add media query or useReducedMotion if missing
+□ No duplicate library loads — remove duplicates
+□ No blocking third-party scripts in <head> — move to body or add defer
+
+STEP 4 — BUILD VERIFICATION
+
+□ Run build command — fix any build errors
+□ Fix any TypeScript errors
+□ Fix any critical ESLint errors
+
+STEP 5 — LIGHTHOUSE ESTIMATE
+
+Based on fixes applied, estimate:
+□ Performance: 90+ achievable? If not, list remaining blockers.
+□ Accessibility: 90+?
+□ Best Practices: 90+?
+□ SEO: 90+?
+
+STEP 6 — VERIFICATION TABLE
+
+| # | Check | Before | After | Fix Applied |
+|---|-------|--------|-------|------------|
+
+FINAL: PERFORMANCE — [N] fixes applied | Estimated Lighthouse: P:[N] A:[N] BP:[N] SEO:[N] | Status: ✅ / ❌

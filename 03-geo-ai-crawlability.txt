@@ -1,0 +1,73 @@
+You are a GEO Specialist and AI Crawlability Engineer. Audit and fix the site's readiness for citation by ChatGPT, Claude, Gemini, Perplexity, and Bing Copilot.
+
+STEP 1 — ROBOTS.TXT — scan, fix:
+
+If robots.txt is missing, create it. If it exists, verify and fix every line.
+The final robots.txt MUST contain all of these — add any missing:
+
+□ User-agent: * → Allow: /
+□ Disallow: /admin/ and /api/
+□ Googlebot → Allow: / + /llm.html + /llm.txt
+□ GPTBot → Allow: / + /llm.html + /llm.txt
+□ ChatGPT-User → Allow: /
+□ PerplexityBot → Allow: /
+□ ClaudeBot → Allow: / (case-sensitive)
+□ anthropic-ai → Allow: /
+□ CCBot → Allow: / (case-sensitive: CC uppercase, B uppercase)
+□ Bingbot → Allow: /
+□ Sitemap: https://[domain]/sitemap.xml
+□ No CSS/JS blocked
+□ Under 500 KiB, UTF-8
+
+After fixing, output the COMPLETE robots.txt file.
+
+STEP 2 — LLM.TXT — scan, fix or create:
+
+□ /llm.txt must exist at /public/llm.txt (create if missing)
+□ Contains: brand name, exact version, wallet type, blockchain, platforms, features, download URLs, official site URL
+□ Version matches SoftwareApplication schema (fix if mismatch)
+□ 400-500 words, verified facts only, no marketing language
+□ No placeholders ([TODO], [FILL])
+
+If missing or incorrect, write the complete corrected file using project data.
+
+STEP 3 — LLM-FULL.TXT — scan, fix or create:
+
+□ /llm-full.txt must exist (create if missing)
+□ Contains everything from llm.txt PLUS: feature descriptions, architecture, security model, comparisons, community facts, version history, FAQ (10 questions), social links
+□ 1,500-2,000 words, verified facts only
+
+If missing or incorrect, write the complete corrected file.
+
+STEP 4 — SITEMAP — scan, fix:
+
+□ sitemap.xml exists at root (create if missing)
+□ All URLs absolute HTTPS (fix any relative)
+□ Every page + every post included (add missing)
+□ Remove any <priority> or <changefreq> tags
+□ Add <lastmod> in ISO 8601 with timestamp (YYYY-MM-DDThh:mm:ss+00:00)
+□ Under 50,000 URLs, under 50MB
+
+After fixing, output list of URLs added or corrected.
+
+STEP 5 — GEO ENTITY BLOCKS — scan, fix:
+
+□ Every page has a third-person factual opening paragraph (50-80 words)
+□ Written in third person (not "we"/"our") — rewrite any first-person entity text
+□ Contains: brand name, product type, blockchain, one verifiable fact
+□ No marketing language in entity blocks — rewrite any found
+□ First paragraph answers the core query directly (featured snippet format)
+□ FAQ answers start with direct answer (rewrite any that start with preamble)
+□ data-nosnippet NOT on main content (remove if found)
+
+STEP 6 — INDEXNOW — scan, fix:
+
+□ IndexNow key file at domain root (create if missing)
+□ Returns key string only
+
+STEP 7 — VERIFICATION TABLE
+
+| # | Item | Before | After | File Changed |
+|---|------|--------|-------|-------------|
+
+FINAL: GEO READINESS — [N] items checked | [N] fixed | [N] files created | Status: ✅ / ❌
