@@ -145,6 +145,95 @@ fi
 If user explicitly chose SPA mode after acknowledging the trade-off, this
 check is N/A — but CHECK 0's hash-collision check must still pass.
 
+## CHECK 0.6 [HIGH] — Prerender/SSG script output-path drift
+
+Framework build tooling (Vite/Nitro/Vinxi, Next, etc.) resolves its output
+directory from the active **preset/deploy target**, not from a fixed
+convention. A first-party prerender/export script that hardcodes a single
+assumed path for the built server entry (e.g. `dist/server/index.mjs`)
+silently breaks the moment:
+
+- the deploy target/preset changes (e.g. Nitro switches from
+  `node-server` to `cloudflare-module`),
+- a pinned build-tool dependency bumps a minor/patch version and changes
+  its default output convention (common in pre-1.0 tooling — check for
+  `-beta`/`-alpha` versions of the bundler/meta-framework in
+  `package.json`),
+- the lockfile drifts from `package.json`'s declared version and a newer
+  release gets installed on a fresh clone.
+
+The build itself succeeds — client and server bundles are emitted
+correctly to their new, valid location — but the prerender/export step
+throws `missing build output: <path>` even though a working server entry
+exists one directory over. This reads as a build failure to whoever runs
+it, when it is actually a stale path assumption in first-party tooling,
+and it will reproduce on every fresh clone until fixed in source.
+
+**Real-world case:** quantum-qrl.com, 2026-07. `scripts/prerender.mjs`
+hardcoded `dist/server/index.mjs` as the only candidate for the built SSR
+handler. The project's actual Nitro preset (`cloudflare-module`, the
+default from the `@lovable.dev/vite-tanstack-config` wrapper) emits the
+handler to `.output/server/index.mjs` instead. `vite build` succeeded
+every time; `bun run build:static` failed 100% of the time on a fresh
+clone with "missing build output", blocking every attempt at a static
+cPanel deploy — even though the fix was one line away.
+
+**Test:**
+```bash
+# Find hardcoded build-output paths referenced by prerender/export scripts.
+grep -rn 'resolve("dist\|resolve('"'"'dist\|"dist/server\|"\.output/server' scripts/*.mjs scripts/*.js 2>/dev/null
+
+# Then actually run the declared build command once and confirm where the
+# server entry really landed.
+npm run build   # or the project's declared build/build:static command
+find . -maxdepth 3 -name "index.mjs" -path "*server*" 2>/dev/null
+```
+
+**HARD FAIL** if a prerender/export script references exactly **one**
+candidate path for a framework-managed build artifact, with:
+- no fallback candidate list, AND
+- no read-from-config/manifest option (e.g. Nitro writes
+  `.output/nitro.json` describing its own output layout; most bundlers'
+  JS build APIs return the resolved `outDir` at build time)
+
+— even if that single path happens to be correct today. It will break on
+the next dependency bump or preset change with no application-code change
+to blame, and the resulting error message will misdirect debugging toward
+"the build is broken" instead of "the prerender script's assumption is
+stale."
+
+**Correct solution** — don't hardcode a single path:
+
+1. **Preferred: read the path from the framework's own build manifest**
+   at runtime (Nitro's `.output/nitro.json`, or the bundler's build-API
+   return value). Tracks preset/version changes automatically, zero
+   maintenance.
+
+2. **Acceptable: an explicit fallback candidate list**, tried in priority
+   order and reported in full on failure:
+   ```js
+   const entryCandidates = ["dist/server/index.mjs", ".output/server/index.mjs"];
+   const entryPath = entryCandidates.map((p) => resolve(p)).find(existsSync);
+   if (!entryPath) {
+     throw new Error(
+       `missing build output: tried ${entryCandidates.join(", ")} — run the build first`,
+     );
+   }
+   ```
+   List every path the target build-tool/preset combination has actually
+   emitted historically, not just the current one. When a new preset or
+   dependency version introduces yet another location, adding it is a
+   one-line fix instead of a confusing, silent failure. (Apply the same
+   pattern to every hardcoded build-output path in the script, not just
+   the server entry — e.g. this codebase already did it correctly for the
+   public-assets copy step, which tried `.output/public`, `dist/client`,
+   and `.vinxi/build/client` in a loop.)
+
+3. Whichever approach, **make the failure message list every path
+   tried**, not just the first one. `missing build output: tried X, Y, Z`
+   tells the next person exactly what to check; `missing build output: X`
+   sends them down a path assuming the build itself is broken.
+
 ## CHECK 5 [HIGH] — Every page has a unique `<title>`
 
 **Test:**
@@ -1076,6 +1165,7 @@ These are the failure modes the audit prevents. Severity column:
 | Sev | Check | Failure mode |
 |---|---|---|
 | H | 0 / 0.5 | SPA-fallback bug — every URL serves identical HTML, Google dedups to homepage |
+| H | 0.6 | Prerender script hardcodes one build-output path → false "build failed" the moment the bundler preset/version changes it |
 | H | 5 | Title cannibalization — many pages share one title |
 | H | 6 | Canonical mismatch with rendered URL → "Alternate page" GSC errors |
 | H | 6 (nested-route variant) | Parent + child both emit canonical → duplicate canonicals on child URLs |
@@ -1115,6 +1205,7 @@ These are the failure modes the audit prevents. Severity column:
 | Site | Date | Issue | Check it surfaces |
 |---|---|---|---|
 | dogechain.dev | April 2026 | SPA-fallback bug, 91% impressions collapse, position 30→70 | CHECK 0, 0.5 |
+| quantum-qrl.com | 2026-07 | `prerender.mjs` hardcoded `dist/server/index.mjs`; actual Nitro preset (`cloudflare-module`) emitted `.output/server/index.mjs` — `build:static` failed 100% of the time on a fresh clone despite a successful build | CHECK 0.6 |
 | dogechain.dev | April 2026 | Live `/about` 403 — pretty-URL `!-d` guard bug | A-2 |
 | dogechain.dev | April 2026 | Live `http://www.` 2-hop redirect chain | A-3, CFW-2, V-1, N-1, NG-2, S3-3 |
 | dogechain.dev | April 2026 | Live `sitemap.xml` 500 — partial upload | CHECK 9.5 |
