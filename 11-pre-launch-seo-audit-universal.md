@@ -234,6 +234,80 @@ stale."
    tells the next person exactly what to check; `missing build output: X`
    sends them down a path assuming the build itself is broken.
 
+## CHECK 0.7 [HIGH] — Path-separator assumptions in build/verify scripts
+
+Node's `path.join()`/`path.resolve()` return **platform-native** paths:
+forward slashes on macOS/Linux, backslashes on Windows. A build or verify
+script that then compares one of those paths against a hardcoded
+forward-slash string literal — `.endsWith("components/ui/img.tsx")`,
+`.includes("src/routes/")`, `path === "dist/static"` — works every time on
+the author's machine (and in CI, which is almost always Linux) and fails
+every time on a contributor's Windows machine, because the comparison
+silently never matches there.
+
+This is easy to miss because the failure mode isn't a crash: the
+mismatched exclusion/inclusion just quietly does nothing, so a check meant
+to *skip* a specific file instead runs on it (or a check meant to *find*
+files under a directory finds none). The script still runs, still prints
+`N error(s)`, and looks exactly like a real content bug — nobody's first
+instinct is "this is an OS-specific string comparison," so it costs real
+debugging time on the affected platform, and zero signal on every other
+platform including CI.
+
+**Real-world case:** quantum-qrl.com, 2026-07 (same incident as CHECK
+0.6, next bug in the same session). `verify-prerender.mjs` walked
+`src/components` and `src/routes` looking for raw `<img>` tags outside the
+project's `<Img>` wrapper primitive, with an explicit exclusion for the
+primitive's own definition file (which necessarily contains a real `<img>`
+— that's what it wraps):
+```js
+if (full.endsWith("components/ui/img.tsx")) continue;
+```
+`full` was built with `join(cur, entry.name)`. On Linux (where the script
+had only ever been run) this matched fine. On a contributor's Windows
+machine, `full` was `...\src\components\ui\img.tsx` — backslashes — so the
+`.endsWith()` against a forward-slash literal never matched, the
+primitive's own file fell through to the raw-`<img>` check, and
+`build:static` failed on a correctly-built site with no code change
+required to "fix" the false failure except in the verifier itself.
+
+**Test:**
+```bash
+# Find path comparisons that assume forward slashes: .endsWith/.includes/
+# .startsWith against a literal containing "/", anywhere a Node path API
+# (join, resolve, dirname, relative, etc.) feeds the compared value.
+grep -rn '\.\(endsWith\|includes\|startsWith\)("[^"]*/' scripts/*.mjs scripts/*.js 2>/dev/null
+```
+For each match, trace whether the left-hand value came from `path.join`,
+`path.resolve`, `import.meta.url`, or any other platform-native path
+source. If so, it is a HARD FAIL candidate — confirm by actually running
+the script on Windows (or simulate with
+`value.split(path.sep).join("/")` mentally) rather than assuming CI-green
+means cross-platform-safe.
+
+**HARD FAIL** if any such comparison exists with no normalization step,
+regardless of whether it currently passes in CI — CI running on Linux
+proves nothing about Windows correctness, and this class of bug is
+Windows-only by construction.
+
+**Correct solution:**
+
+1. Normalize before comparing, always, even if every current contributor
+   is on Linux:
+   ```js
+   const normalized = full.split(sep).join("/"); // sep from "node:path"
+   if (normalized.endsWith("components/ui/img.tsx")) continue;
+   ```
+2. Prefer comparing path **segments** over path **strings** where
+   possible — e.g. `relative(root, full).split(sep)` gives an array you
+   can compare with `.includes("img.tsx")` or `.join("/") === "..."`
+   without ever hand-rolling a separator-sensitive string check.
+3. If the project has any Windows-using contributors (or ships a
+   `build:static`/deploy path documented for Windows, as this one does —
+   see CHECK 0.6's case), **actually run the full build+verify pipeline on
+   Windows at least once** before trusting a "passes in CI" build script.
+   CI-only validation is a blind spot this specific check exists to catch.
+
 ## CHECK 5 [HIGH] — Every page has a unique `<title>`
 
 **Test:**
@@ -1166,6 +1240,7 @@ These are the failure modes the audit prevents. Severity column:
 |---|---|---|
 | H | 0 / 0.5 | SPA-fallback bug — every URL serves identical HTML, Google dedups to homepage |
 | H | 0.6 | Prerender script hardcodes one build-output path → false "build failed" the moment the bundler preset/version changes it |
+| H | 0.7 | Verify/build script compares a Node path against a forward-slash literal → exclusion/match silently never fires on Windows |
 | H | 5 | Title cannibalization — many pages share one title |
 | H | 6 | Canonical mismatch with rendered URL → "Alternate page" GSC errors |
 | H | 6 (nested-route variant) | Parent + child both emit canonical → duplicate canonicals on child URLs |
@@ -1206,6 +1281,7 @@ These are the failure modes the audit prevents. Severity column:
 |---|---|---|---|
 | dogechain.dev | April 2026 | SPA-fallback bug, 91% impressions collapse, position 30→70 | CHECK 0, 0.5 |
 | quantum-qrl.com | 2026-07 | `prerender.mjs` hardcoded `dist/server/index.mjs`; actual Nitro preset (`cloudflare-module`) emitted `.output/server/index.mjs` — `build:static` failed 100% of the time on a fresh clone despite a successful build | CHECK 0.6 |
+| quantum-qrl.com | 2026-07 | `verify-prerender.mjs` excluded `components/ui/img.tsx` via `.endsWith("components/ui/img.tsx")` against a `path.join()` result — matched on Linux, silently failed on Windows, primitive's own file tripped its own raw-`<img>` check | CHECK 0.7 |
 | dogechain.dev | April 2026 | Live `/about` 403 — pretty-URL `!-d` guard bug | A-2 |
 | dogechain.dev | April 2026 | Live `http://www.` 2-hop redirect chain | A-3, CFW-2, V-1, N-1, NG-2, S3-3 |
 | dogechain.dev | April 2026 | Live `sitemap.xml` 500 — partial upload | CHECK 9.5 |
